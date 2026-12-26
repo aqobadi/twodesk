@@ -1,0 +1,44 @@
+[project]
+name = "twodesk"
+version = "1.0.0"
+description = "Use Mac folders, files and a Mac terminal from Fedora over Tailscale"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []  # GTK 4, libadwaita, VTE and PyGObject come from Fedora packages
+
+[dependency-groups]
+dev = ["ruff", "mypy", "pytest"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "SIM", "RET", "PTH", "BLE", "ASYNC", "RUF"]
+ignore = ["S603", "S607", "RUF001"]  # subprocess calls use argument lists; typographic quotes are intended
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "E402", "E731", "BLE001", "RUF012", "E501", "B018"]
+"src/twodesk/ui/*" = ["E402"]
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+packages = ["twodesk"]
+[[tool.mypy.overrides]]
+module = "gi.*"
+ignore_missing_imports = true
+[[tool.mypy.overrides]]
+module = "twodesk.ui.*"
+disallow_subclassing_any = false
+warn_return_any = false
+disallow_untyped_calls = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+markers = ["live: needs the real Mac; run with --live"]
+
+[tool.uv]
+package = false

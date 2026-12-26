@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Twodesk
+Comment=Mac folders, files and terminal over Tailscale
+Exec="@BIN@/twodesk"
+Icon=io.github.aqobadi.Twodesk
+Categories=Network;FileTransfer;GNOME;GTK;
+Keywords=mac;tailscale;ssh;sshfs;mount;upload;download;terminal;
+StartupNotify=true
+StartupWMClass=io.github.aqobadi.Twodesk
